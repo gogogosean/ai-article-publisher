@@ -1,0 +1,37 @@
+{
+  "profiles": [
+    {
+      "alias": "brand-main",
+      "platform": "xiaohongshu",
+      "username": "your-account@example.com",
+      "passwordEnv": "XIAOHONGSHU_PASSWORD",
+      "loginMode": "manual-assist",
+      "allowCookieReuse": false,
+      "requires2FA": true,
+      "loginUrl": "https://creator.xiaohongshu.com/login",
+      "notes": "高风险平台建议由系统打开登录页后，手动完成验证码和最终确认。"
+    },
+    {
+      "alias": "editorial-zhihu",
+      "platform": "zhihu",
+      "username": "your-zhihu@example.com",
+      "passwordEnv": "ZHIHU_PASSWORD",
+      "loginMode": "cookie-reuse",
+      "allowCookieReuse": true,
+      "requires2FA": true,
+      "loginUrl": "https://www.zhihu.com/signin",
+      "notes": "优先复用已保存会话，没有会话时再启动登录助手。"
+    },
+    {
+      "alias": "official-account",
+      "platform": "wechat",
+      "username": "your-wechat@example.com",
+      "passwordEnv": "WECHAT_MP_PASSWORD",
+      "loginMode": "password-fill",
+      "allowCookieReuse": true,
+      "requires2FA": false,
+      "loginUrl": "https://mp.weixin.qq.com/",
+      "notes": "只在白名单机器上使用密码预填，不将明文密码写进仓库。"
+    }
+  ]
+}

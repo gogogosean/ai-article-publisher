@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "id": "verge-ai",
+      "title": "The Verge AI",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "weight": 1
+    },
+    {
+      "id": "wired-ai",
+      "title": "WIRED AI",
+      "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+      "weight": 1
+    },
+    {
+      "id": "mit-ai",
+      "title": "MIT Technology Review AI",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "weight": 2
+    },
+    {
+      "id": "36kr-ai",
+      "title": "36Kr",
+      "url": "https://36kr.com/feed",
+      "weight": 2
+    }
+  ]
+}

@@ -7,7 +7,7 @@
       "loginMode": "manual-assist",
       "allowCookieReuse": false,
       "requires2FA": true,
-      "notes": "高风险渠道建议人工确认验证码与最终发布。"
+      "notes": "高风险渠道建议人工完成验证码和最终发布确认。"
     },
     {
       "alias": "editorial-zhihu",
@@ -16,7 +16,7 @@
       "loginMode": "cookie-reuse",
       "allowCookieReuse": true,
       "requires2FA": true,
-      "notes": "优先复用可信浏览器会话，失败时改为手动登录。"
+      "notes": "优先复用可信浏览器会话，失效时再启动登录助手。"
     },
     {
       "alias": "official-account",
@@ -25,7 +25,7 @@
       "loginMode": "password-fill",
       "allowCookieReuse": true,
       "requires2FA": false,
-      "notes": "仅在白名单机器执行密码填充，不将明文密码存入仓库。"
+      "notes": "只在白名单设备执行密码预填，不将明文密码写入仓库。"
     }
   ]
 }

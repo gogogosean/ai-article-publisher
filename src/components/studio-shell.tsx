@@ -76,7 +76,7 @@ export function StudioShell({ initialWorkspace }: StudioShellProps) {
     initialWorkspace.workflow.selectedTopicId,
   );
   const [busyKey, setBusyKey] = useState<string | null>(null);
-  const [notice, setNotice] = useState("系统已就绪，可以直接运行一轮完整工作流。");
+  const [notice, setNotice] = useState("系统已就绪，可以刷新真实热点、启动登录助手，或直接运行整条写作流程。");
   const [skillForm, setSkillForm] = useState({
     name: "",
     purpose: "",
@@ -131,6 +131,14 @@ export function StudioShell({ initialWorkspace }: StudioShellProps) {
     );
   }
 
+  async function handleRefreshTopics() {
+    await applyWorkspaceAction(
+      "topics",
+      postJson<WorkspaceResponse>("/api/topics/refresh"),
+      "热点已从预定义新闻源刷新。",
+    );
+  }
+
   async function handleRunWorkflow() {
     await applyWorkspaceAction(
       "workflow",
@@ -166,6 +174,30 @@ export function StudioShell({ initialWorkspace }: StudioShellProps) {
     );
   }
 
+  async function handleStartLogin(connectorId: string) {
+    await applyWorkspaceAction(
+      `login-start-${connectorId}`,
+      postJson<WorkspaceResponse>(`/api/connectors/${connectorId}/session/start`),
+      "登录助手已启动。请在弹出的浏览器里完成登录、验证码或 2FA，再回来点击“保存会话”。",
+    );
+  }
+
+  async function handleSaveLogin(connectorId: string) {
+    await applyWorkspaceAction(
+      `login-save-${connectorId}`,
+      postJson<WorkspaceResponse>(`/api/connectors/${connectorId}/session/save`),
+      "登录会话已保存，后续可以优先复用本地会话。",
+    );
+  }
+
+  async function handleCheckLogin(connectorId: string) {
+    await applyWorkspaceAction(
+      `login-status-${connectorId}`,
+      postJson<WorkspaceResponse>(`/api/connectors/${connectorId}/session/status`),
+      "会话状态已检查。",
+    );
+  }
+
   async function handleSnapshot(articleId: string) {
     await applyWorkspaceAction(
       `snapshot-${articleId}`,
@@ -191,10 +223,10 @@ export function StudioShell({ initialWorkspace }: StudioShellProps) {
           </span>
           <div className="space-y-3">
             <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-[#102e3c] sm:text-5xl">
-              基于 Web 的 AI 文章发布管理系统
+              AI 文章发布管理系统
             </h1>
             <p className="max-w-3xl text-sm leading-7 text-[#4b6170] sm:text-base">
-              一个可运行的编辑工作台: 切换大模型、自定义写作 Skill、跑通热点搜集到定稿发布的整条流水线，并把文库、版本、日志、渠道登录预检和数据回流放在同一套界面里。
+              一个可运行的编辑工作台：切换大模型、自定义写作 Skill、刷新真实热点、跑通从选题到定稿的流程，并把文库、版本、渠道登录与数据回流放在同一个界面里。
             </p>
           </div>
           <div className="flex flex-wrap gap-3 text-sm text-[#305364]">
@@ -218,7 +250,7 @@ export function StudioShell({ initialWorkspace }: StudioShellProps) {
         <div className="grid gap-4 rounded-[1.5rem] bg-[#123a4a] p-5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
           <div className="grid grid-cols-2 gap-3">
             <article className="rounded-3xl bg-white/10 p-4 backdrop-blur">
-              <p className="text-xs uppercase tracking-[0.22em] text-white/70">文库草稿</p>
+              <p className="text-xs uppercase tracking-[0.22em] text-white/70">草稿中</p>
               <strong className="mt-3 block text-3xl">{workspace.overview.draftCount}</strong>
             </article>
             <article className="rounded-3xl bg-white/10 p-4 backdrop-blur">
@@ -245,16 +277,28 @@ export function StudioShell({ initialWorkspace }: StudioShellProps) {
             {notice}
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              void handleRunWorkflow();
-            }}
-            disabled={busyKey === "workflow"}
-            className="rounded-full bg-[#ff8a3d] px-5 py-3 text-sm font-semibold text-[#1b2430] transition hover:bg-[#ff9c5b] disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {busyKey === "workflow" ? "工作流运行中..." : "运行一轮完整工作流"}
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                void handleRefreshTopics();
+              }}
+              disabled={busyKey === "topics"}
+              className="rounded-full bg-white/14 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/22 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {busyKey === "topics" ? "刷新热点中..." : "刷新真实热点"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                void handleRunWorkflow();
+              }}
+              disabled={busyKey === "workflow"}
+              className="rounded-full bg-[#ff8a3d] px-5 py-3 text-sm font-semibold text-[#1b2430] transition hover:bg-[#ff9c5b] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {busyKey === "workflow" ? "工作流运行中..." : "运行一轮完整工作流"}
+            </button>
+          </div>
         </div>
       </section>
 
@@ -611,7 +655,7 @@ export function StudioShell({ initialWorkspace }: StudioShellProps) {
           <div className="section-head">
             <div>
               <p className="eyebrow">Connector</p>
-              <h2>渠道登录与发布预检</h2>
+              <h2>渠道登录与会话管理</h2>
             </div>
           </div>
           <p className="rounded-[1.25rem] bg-[#fff4e2] px-4 py-3 text-sm leading-6 text-[#6b5430]">
@@ -646,16 +690,48 @@ export function StudioShell({ initialWorkspace }: StudioShellProps) {
                     <li key={rule}>• {rule}</li>
                   ))}
                 </ul>
-                <button
-                  type="button"
-                  onClick={() => {
-                    void handlePrepareConnector(connector.id);
-                  }}
-                  disabled={busyKey === connector.id}
-                  className="soft-button"
-                >
-                  {busyKey === connector.id ? "检查中..." : "执行登录预检"}
-                </button>
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void handlePrepareConnector(connector.id);
+                    }}
+                    disabled={busyKey === connector.id}
+                    className="soft-button"
+                  >
+                    {busyKey === connector.id ? "预检中..." : "执行登录预检"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void handleStartLogin(connector.id);
+                    }}
+                    disabled={busyKey === `login-start-${connector.id}`}
+                    className="soft-button"
+                  >
+                    {busyKey === `login-start-${connector.id}` ? "启动中..." : "启动登录助手"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void handleSaveLogin(connector.id);
+                    }}
+                    disabled={busyKey === `login-save-${connector.id}`}
+                    className="soft-button"
+                  >
+                    {busyKey === `login-save-${connector.id}` ? "保存中..." : "保存会话"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void handleCheckLogin(connector.id);
+                    }}
+                    disabled={busyKey === `login-status-${connector.id}`}
+                    className="soft-button"
+                  >
+                    {busyKey === `login-status-${connector.id}` ? "检查中..." : "检查会话"}
+                  </button>
+                </div>
               </article>
             ))}
           </div>
