@@ -1,0 +1,488 @@
+{
+  "overview": {
+    "draftCount": 2,
+    "publishedCount": 1,
+    "totalReads": 18960,
+    "totalShares": 927,
+    "automationCoverage": 82
+  },
+  "models": [
+    {
+      "id": "gpt-5.4",
+      "name": "GPT-5.4",
+      "vendor": "OpenAI",
+      "family": "omni-writer",
+      "mode": "balanced",
+      "temperature": 0.6,
+      "maxTokens": 32000,
+      "status": "online",
+      "strengths": [
+        "长文结构",
+        "多阶段改写",
+        "审阅反馈"
+      ],
+      "note": "适合热点拆解、初稿和审阅联动。"
+    },
+    {
+      "id": "claude-4.1-sonnet",
+      "name": "Claude 4.1 Sonnet",
+      "vendor": "Anthropic",
+      "family": "editorial",
+      "mode": "deep",
+      "temperature": 0.4,
+      "maxTokens": 64000,
+      "status": "online",
+      "strengths": [
+        "长上下文整理",
+        "审稿",
+        "风格统一"
+      ],
+      "note": "适合长资料整合和定稿阶段。"
+    },
+    {
+      "id": "gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro",
+      "vendor": "Google",
+      "family": "research",
+      "mode": "fast",
+      "temperature": 0.5,
+      "maxTokens": 64000,
+      "status": "beta",
+      "strengths": [
+        "信息聚合",
+        "趋势扫描",
+        "候选角度生成"
+      ],
+      "note": "适合热点扫描和多源候选整理。"
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-news-scout",
+      "name": "热点雷达",
+      "purpose": "参考 daily-news-report 的方式做可信源聚合、聚类和选题卡片输出。",
+      "stageFocus": [
+        "热点搜集",
+        "选题整理"
+      ],
+      "prompt": "仅保留可信来源，输出热度、角度、风险和适配渠道，过滤营销软文与未证实爆料。",
+      "enabled": true,
+      "provenance": "preset",
+      "updatedAt": "2026-03-26T09:00:00.000Z"
+    },
+    {
+      "id": "skill-humanizer",
+      "name": "人味清洗",
+      "purpose": "参考 humanizer-zh 的规则降低 AI 痕迹，减少套话、口号感和三段式空泛表达。",
+      "stageFocus": [
+        "审阅",
+        "去AI痕迹",
+        "定稿"
+      ],
+      "prompt": "删掉空泛连接词，压缩口号式表达，改成更具体、更像编辑真实判断的句子。",
+      "enabled": true,
+      "provenance": "preset",
+      "updatedAt": "2026-03-26T09:00:00.000Z"
+    },
+    {
+      "id": "skill-platform-adapter",
+      "name": "渠道适配器",
+      "purpose": "按小红书、知乎、公众号三套风格生成标题、摘要和发布包。",
+      "stageFocus": [
+        "定稿",
+        "发布"
+      ],
+      "prompt": "根据渠道差异输出标题、开头三句、标签和封面文案，并标注是否需要人工过审。",
+      "enabled": true,
+      "provenance": "preset",
+      "updatedAt": "2026-03-26T09:00:00.000Z"
+    }
+  ],
+  "hotTopics": [
+    {
+      "id": "topic-agent-commerce",
+      "title": "AI 智能体开始接管客服和轻运营，品牌该如何调整岗位边界",
+      "source": "可信行业 RSS + 创投媒体聚类",
+      "heat": 92,
+      "angle": "从“替人”改成“扩岗”：哪些岗位会被压缩，哪些岗位会被放大。",
+      "keywords": [
+        "Agent",
+        "品牌运营",
+        "岗位重构"
+      ],
+      "summary": "适合做观点型长文，并延展出知乎问答版和小红书卡片版。"
+    },
+    {
+      "id": "topic-ai-browser",
+      "title": "AI 浏览器大战升级，入口争夺开始从搜索框转向工作流",
+      "source": "产品发布会 + 海外科技媒体",
+      "heat": 88,
+      "angle": "不是浏览器换皮，而是把写作、检索、协作都塞进同一个执行面板。",
+      "keywords": [
+        "AI 浏览器",
+        "工作流",
+        "入口竞争"
+      ],
+      "summary": "适合产品分析文，也适合拆成社媒连载。"
+    },
+    {
+      "id": "topic-foundation-model-roi",
+      "title": "企业开始重新计算大模型 ROI，速度、成本和可控性被摆到同一张表上",
+      "source": "企业访谈 + 云厂商案例",
+      "heat": 84,
+      "angle": "模型选择不再是参数竞赛，而是交付效率竞赛。",
+      "keywords": [
+        "ROI",
+        "模型切换",
+        "成本治理"
+      ],
+      "summary": "适合做 toB 内容，阅读转化潜力高。"
+    }
+  ],
+  "workflow": {
+    "selectedModelId": "gpt-5.4",
+    "selectedTopicId": "topic-agent-commerce",
+    "selectedArticleId": "article-agent-commerce",
+    "lastRunAt": "2026-03-26T02:24:56.945Z",
+    "complianceNote": "社媒登录和发布默认走“最大化自动化 + 人工确认门”，保留 2FA、验证码、异常登录和限流处理，不做绕过风控。",
+    "stages": [
+      {
+        "id": "news",
+        "name": "热点搜集",
+        "automation": "auto",
+        "status": "completed",
+        "promptSeed": "基于可信源聚合热点，过滤营销稿与低信度爆料。",
+        "output": "已聚合 12 条候选信息，当前主推议题为“AI 智能体开始接管客服和轻运营，品牌该如何调整岗位边界”。",
+        "updatedAt": "2026-03-26T02:24:56.945Z"
+      },
+      {
+        "id": "topic",
+        "name": "选题整理",
+        "automation": "auto",
+        "status": "completed",
+        "promptSeed": "输出切入角度、目标读者、争议点与配图方向。",
+        "output": "选题角度确定为: 从“替人”改成“扩岗”：哪些岗位会被压缩，哪些岗位会被放大。",
+        "updatedAt": "2026-03-26T02:24:56.945Z"
+      },
+      {
+        "id": "draft",
+        "name": "初稿",
+        "automation": "auto",
+        "status": "completed",
+        "promptSeed": "根据目标渠道生成首版正文和标题备选。",
+        "output": "很多团队都在讨论“AI 智能体开始接管客服和轻运营，品牌该如何调整岗位边界”。如果只盯着工具清单，很容易把这件事看窄。\n\n真正值得看的，是岗位边界怎么被改写: 从“替人”改成“扩岗”：哪些岗位",
+        "updatedAt": "2026-03-26T02:24:56.945Z"
+      },
+      {
+        "id": "review",
+        "name": "审阅",
+        "automation": "auto",
+        "status": "completed",
+        "promptSeed": "检查结构、事实表达、重复用词和攻击性风险。",
+        "output": "审阅建议: 1. 压缩抽象判断，补真实组织场景。 2. 减少“趋势”“升级”“重塑”等泛词。 3. 当前版本长度 204 字符，适合继续做人味改写。",
+        "updatedAt": "2026-03-26T02:24:56.945Z"
+      },
+      {
+        "id": "humanize",
+        "name": "去AI痕迹",
+        "automation": "auto",
+        "status": "completed",
+        "promptSeed": "减少 AI 套话和宣传式语感，保留核心判断。",
+        "output": "很多团队都在讨论“AI 智能体开始接管客服和轻运营，品牌该如何调整岗位边界”。如果只盯着工具清单，很容易把这件事看窄。\n\n真正值得看的，是岗位边界怎么被改写: 从“替人”改成“扩岗”：哪些岗位",
+        "updatedAt": "2026-03-26T02:24:56.945Z"
+      },
+      {
+        "id": "finalize",
+        "name": "定稿",
+        "automation": "auto",
+        "status": "completed",
+        "promptSeed": "按目标平台输出终稿、摘要、标签和配图建议。",
+        "output": "终稿已生成，适配渠道: 小红书 / 知乎 / 公众号。",
+        "updatedAt": "2026-03-26T02:24:56.945Z"
+      },
+      {
+        "id": "publish",
+        "name": "发布",
+        "automation": "human-gate",
+        "status": "manual",
+        "promptSeed": "读取预定义账号配置，先做登录预检，再执行人工确认发布。",
+        "output": "发布动作保留人工确认，账号异常时自动降级为导出发布包。",
+        "updatedAt": "2026-03-26T02:24:56.945Z"
+      }
+    ]
+  },
+  "library": [
+    {
+      "id": "article-agent-commerce",
+      "title": "AI 智能体替不了所有岗位，但会重写很多岗位的边界",
+      "topicId": "topic-agent-commerce",
+      "status": "ready",
+      "tags": [
+        "AI 组织变革",
+        "智能体",
+        "品牌运营"
+      ],
+      "reviewer": "内容主编",
+      "channelTargets": [
+        "小红书",
+        "知乎",
+        "公众号"
+      ],
+      "updatedAt": "2026-03-26T02:24:56.945Z",
+      "currentVersionId": "5fe57379-b70a-4d9a-a833-cbc308b7c349",
+      "metrics": {
+        "reads": 12640,
+        "likes": 982,
+        "shares": 603,
+        "favorites": 811,
+        "comments": 97
+      },
+      "versions": [
+        {
+          "id": "5fe57379-b70a-4d9a-a833-cbc308b7c349",
+          "label": "V4 工作流稿",
+          "stage": "定稿",
+          "createdAt": "2026-03-26T02:24:56.945Z",
+          "modelId": "gpt-5.4",
+          "author": "AI",
+          "summary": "基于 GPT-5.4 完成热点到终稿的自动工作流。",
+          "wordCount": 320,
+          "content": "AI 智能体替不了所有岗位，但会重写很多岗位的边界\n\n围绕“AI 智能体开始接管客服和轻运营，品牌该如何调整岗位边界”，这版终稿保留了核心判断，但把口号感压下来了。\n\n很多团队都在讨论“AI 智能体开始接管客服和轻运营，品牌该如何调整岗位边界”。如果只盯着工具清单，很容易把这件事看窄。\n\n真正值得看的，是岗位边界怎么被改写: 从“替人”改成“扩岗”：哪些岗位会被压缩，哪些岗位会被放大。\n\nGPT-5.4 给出的初稿结论很直接: AI 更适合吞掉重复动作，但责任、判断和兜底会重新回到人身上。\n\n这篇文章不打算重复“AI 替代人”的旧问题，而是把焦点放到组织怎么重画责任链。\n\n发布建议: 公众号走长文全文，小红书截取结论和案例，知乎扩展为问答版。目标渠道: 小红书 / 知乎 / 公众号。"
+        },
+        {
+          "id": "ver-agent-1",
+          "label": "V1 初稿",
+          "stage": "初稿",
+          "createdAt": "2026-03-26T08:33:00.000Z",
+          "modelId": "gpt-5.4",
+          "author": "AI",
+          "summary": "完成结构搭建与观点主线。",
+          "wordCount": 1012,
+          "content": "很多团队正在积极拥抱智能体，这不仅意味着效率提升，而且意味着组织协作范式的全面升级。\n\n问题不在于 AI 会不会替代人，而在于企业是否具备足够成熟的工作流去承接这些变化。\n\n如果把智能体看成新的执行层，你会发现岗位边界正在重新被定义。"
+        },
+        {
+          "id": "ver-agent-2",
+          "label": "V2 审阅稿",
+          "stage": "审阅",
+          "createdAt": "2026-03-26T08:35:00.000Z",
+          "modelId": "gpt-5.4",
+          "author": "AI",
+          "summary": "收敛口号式表达，补入组织场景。",
+          "wordCount": 948,
+          "content": "最近不少品牌团队把智能体塞进客服、投放和内容协作里。看上去像是在减人，真正发生的事却更像岗位重排。\n\n被压缩的通常是重复、低判断密度的动作。被放大的反而是判断、编排和追责。\n\n所以问题不是“AI 会不会替代人”，而是你的团队有没有把责任链重新画清楚。"
+        },
+        {
+          "id": "ver-agent-3",
+          "label": "V3 定稿",
+          "stage": "定稿",
+          "createdAt": "2026-03-26T08:38:00.000Z",
+          "modelId": "gpt-5.4",
+          "author": "Editor",
+          "summary": "人味润色完成，发布包就绪。",
+          "wordCount": 906,
+          "content": "很多团队最近都在聊智能体，好像只要把它接进客服和运营，效率就会自动往上走。现实没这么省心。\n\n被压缩的，往往是那些重复、可枚举、低判断密度的动作。被放大的，反而是以前不太显眼的工作: 定规则、审结果、收风险、补兜底。\n\n工具能替你跑腿，不能替你重画责任链。谁负责定义可接受的输出，谁负责复核异常，谁负责把机器产出的内容变成真正能发出去的结果，这些事最后还是要落回团队自己身上。"
+        }
+      ]
+    },
+    {
+      "id": "article-browser-war",
+      "title": "AI 浏览器争的不是搜索入口，而是整条工作流",
+      "topicId": "topic-ai-browser",
+      "status": "drafting",
+      "tags": [
+        "AI 浏览器",
+        "产品分析"
+      ],
+      "reviewer": "产品编辑",
+      "channelTargets": [
+        "知乎",
+        "公众号"
+      ],
+      "updatedAt": "2026-03-25T18:12:00.000Z",
+      "currentVersionId": "ver-browser-1",
+      "metrics": {
+        "reads": 3920,
+        "likes": 261,
+        "shares": 182,
+        "favorites": 224,
+        "comments": 31
+      },
+      "versions": [
+        {
+          "id": "ver-browser-1",
+          "label": "V1 选题卡",
+          "stage": "选题整理",
+          "createdAt": "2026-03-25T18:12:00.000Z",
+          "modelId": "gemini-2.5-pro",
+          "author": "AI",
+          "summary": "完成题纲和竞品角度整理。",
+          "wordCount": 486,
+          "content": "这一题更适合做产品竞争视角。重点不是“谁加了 AI”，而是谁把搜索、阅读、记笔记和写作塞进同一条工作流里。"
+        }
+      ]
+    },
+    {
+      "id": "article-roi",
+      "title": "大模型 ROI 回到现实: 速度、成本、可控性要一起算",
+      "topicId": "topic-foundation-model-roi",
+      "status": "published",
+      "tags": [
+        "ROI",
+        "企业 AI"
+      ],
+      "reviewer": "产业编辑",
+      "channelTargets": [
+        "知乎",
+        "公众号"
+      ],
+      "updatedAt": "2026-03-22T21:05:00.000Z",
+      "currentVersionId": "ver-roi-2",
+      "metrics": {
+        "reads": 2400,
+        "likes": 210,
+        "shares": 142,
+        "favorites": 155,
+        "comments": 18
+      },
+      "versions": [
+        {
+          "id": "ver-roi-1",
+          "label": "V1 初稿",
+          "stage": "初稿",
+          "createdAt": "2026-03-22T19:20:00.000Z",
+          "modelId": "claude-4.1-sonnet",
+          "author": "AI",
+          "summary": "完成企业决策框架初版。",
+          "wordCount": 874,
+          "content": "企业在选择大模型时，已经不再只看参数和榜单，而是看真实交付里谁更快、谁更稳、谁更好控。"
+        },
+        {
+          "id": "ver-roi-2",
+          "label": "V2 发布稿",
+          "stage": "发布",
+          "createdAt": "2026-03-22T21:05:00.000Z",
+          "modelId": "claude-4.1-sonnet",
+          "author": "Editor",
+          "summary": "已发布并开始回流数据。",
+          "wordCount": 821,
+          "content": "模型 ROI 最后一定会回到三张表: 成本表、速度表和可控性清单。离开这三张表，讨论很容易变成参数崇拜。"
+        }
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "id": "connector-xiaohongshu",
+      "name": "小红书",
+      "category": "social",
+      "status": "manual-step",
+      "loginMode": "manual-assist",
+      "credentialProfilePath": "config/connector-profiles.example.json",
+      "accountAlias": "brand-main",
+      "lastCheckAt": "2026-03-26T08:40:00.000Z",
+      "riskLevel": "high",
+      "publishCapabilities": [
+        "图文草稿",
+        "标签建议",
+        "人工确认发布"
+      ],
+      "safety": [
+        "保留 2FA 和验证码人工输入",
+        "异常登录时自动切换为只生成发布包",
+        "限制频率，避免短时高频操作"
+      ]
+    },
+    {
+      "id": "connector-zhihu",
+      "name": "知乎",
+      "category": "knowledge",
+      "status": "ready",
+      "loginMode": "cookie-reuse",
+      "credentialProfilePath": "config/connector-profiles.example.json",
+      "accountAlias": "editorial-zhihu",
+      "lastCheckAt": "2026-03-26T08:41:00.000Z",
+      "riskLevel": "medium",
+      "publishCapabilities": [
+        "专栏草稿",
+        "问答改写",
+        "定时发布建议"
+      ],
+      "safety": [
+        "优先复用可信浏览器会话",
+        "检测到失效后仅提示重新登录",
+        "提交前做标题和摘要人工复核"
+      ]
+    },
+    {
+      "id": "connector-wechat",
+      "name": "公众号",
+      "category": "social",
+      "status": "ready",
+      "loginMode": "password-fill",
+      "credentialProfilePath": "config/connector-profiles.example.json",
+      "accountAlias": "official-account",
+      "lastCheckAt": "2026-03-26T08:42:00.000Z",
+      "riskLevel": "low",
+      "publishCapabilities": [
+        "长文排版",
+        "摘要同步",
+        "封面文案"
+      ],
+      "safety": [
+        "仅在预定义白名单机器执行",
+        "登录失败时不重试高频提交",
+        "发布前保留人工点击确认"
+      ]
+    }
+  ],
+  "logs": [
+    {
+      "id": "dbd9261d-7160-495e-8f46-e2005466ced1",
+      "timestamp": "2026-03-26T02:24:56.946Z",
+      "level": "success",
+      "module": "humanizer",
+      "message": "已对新稿执行人味清洗与终稿整理。"
+    },
+    {
+      "id": "b1067693-08bc-4852-9bd2-84c9dae23daf",
+      "timestamp": "2026-03-26T02:24:56.946Z",
+      "level": "success",
+      "module": "workflow",
+      "message": "AI 智能体替不了所有岗位，但会重写很多岗位的边界 已完成新一轮自动写作流程。"
+    },
+    {
+      "id": "log-1",
+      "timestamp": "2026-03-26T08:42:00.000Z",
+      "level": "success",
+      "module": "connector",
+      "message": "公众号账号会话预检通过，已保留人工确认门。"
+    },
+    {
+      "id": "log-2",
+      "timestamp": "2026-03-26T08:38:30.000Z",
+      "level": "info",
+      "module": "workflow",
+      "message": "V3 定稿已生成，等待渠道登录预检。"
+    },
+    {
+      "id": "log-3",
+      "timestamp": "2026-03-26T08:36:00.000Z",
+      "level": "success",
+      "module": "humanizer",
+      "message": "已完成 AI 痕迹清洗，删除套话和宣传式句子。"
+    },
+    {
+      "id": "log-4",
+      "timestamp": "2026-03-26T08:31:00.000Z",
+      "level": "info",
+      "module": "topics",
+      "message": "热点扫描完成，主推议题切换为“AI 智能体与岗位边界”。"
+    }
+  ],
+  "guardrails": [
+    "平台登录默认执行预检，不自动绕过验证码、风控和 2FA。",
+    "账号凭据只读取预定义配置引用，不建议明文存储到仓库。",
+    "高风险渠道默认保留人工确认发布，异常情况下自动降级为导出发布包。",
+    "所有工作流都保留版本快照和操作日志，方便回滚和审计。"
+  ]
+}

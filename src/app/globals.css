@@ -1,26 +1,208 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #edf3f1;
+  --foreground: #16323f;
+  --panel: rgba(255, 255, 255, 0.9);
+  --stroke: rgba(20, 56, 71, 0.08);
+  --font-sans: var(--font-noto-sans-sc);
+  --font-mono: var(--font-plex-mono);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(255, 182, 103, 0.22), transparent 28%),
+    radial-gradient(circle at top right, rgba(22, 118, 126, 0.16), transparent 24%),
+    linear-gradient(180deg, #edf3f1 0%, #f7f3eb 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.hero-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.panel {
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  border-radius: 2rem;
+  padding: 1.25rem;
+  box-shadow: 0 16px 60px rgba(18, 58, 74, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.subpanel {
+  border: 1px solid #dbe8e6;
+  border-radius: 1.5rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.section-head h2 {
+  font-size: 1.65rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #123a4a;
+}
+
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  color: #68808c;
+}
+
+.label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #335362;
+  margin-bottom: 0.45rem;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid #cfddd9;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  color: #173847;
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.field:focus {
+  border-color: #123a4a;
+  box-shadow: 0 0 0 3px rgba(18, 58, 74, 0.12);
+}
+
+.primary-button {
+  width: fit-content;
+  border-radius: 999px;
+  background: #123a4a;
+  color: white;
+  padding: 0.85rem 1.25rem;
+  font-weight: 600;
+}
+
+.soft-button {
+  width: fit-content;
+  border: 1px solid #cadad7;
+  border-radius: 999px;
+  background: #f9fcfb;
+  color: #153948;
+  padding: 0.78rem 1rem;
+  font-weight: 600;
+}
+
+.primary-button:disabled,
+.soft-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.pill,
+.mini-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.pill {
+  padding: 0.3rem 0.65rem;
+}
+
+.mini-pill {
+  padding: 0.3rem 0.7rem;
+  background: #edf4f4;
+  color: #44606d;
+}
+
+.topic-card,
+.article-card {
+  width: 100%;
+  text-align: left;
+  border-radius: 1.5rem;
+  border: 1px solid #dbe8e6;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 1rem;
+}
+
+.topic-card-active,
+.article-card-active {
+  border-color: #123a4a;
+  box-shadow: 0 0 0 3px rgba(18, 58, 74, 0.09);
+  background: #f4faf7;
+}
+
+.metric-box {
+  border-radius: 1.25rem;
+  background: #f7faf9;
+  padding: 0.95rem;
+  text-align: center;
+  border: 1px solid #deebe8;
+}
+
+.metric-box strong {
+  display: block;
+  font-size: 1.1rem;
+  color: #173847;
+}
+
+.metric-box span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: #70858f;
+}
+
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1.2fr 0.88fr;
+  }
 }
