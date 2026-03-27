@@ -1,0 +1,7 @@
+{
+  "providerName": "MiniMax",
+  "modelId": "MiniMax-M2.7",
+  "baseUrl": "https://api.minimaxi.com/v1",
+  "apiStyle": "openai",
+  "apiKey": ""
+}

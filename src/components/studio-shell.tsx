@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useDeferredValue, useState } from "react";
+import { startTransition, useDeferredValue, useEffect, useState } from "react";
 
 import { getNewsDomainLabel, newsDomainOptions } from "@/lib/news-domains";
 import {
@@ -20,6 +20,22 @@ interface WorkspaceResponse {
 
 interface ActionResult {
   message: string;
+}
+
+type ProviderApiStyle = "openai" | "anthropic";
+
+interface ProviderConfigPayload {
+  providerName: string;
+  modelId: string;
+  baseUrl: string;
+  apiStyle: ProviderApiStyle;
+  hasApiKey: boolean;
+  maskedApiKey: string;
+  updatedAt: string | null;
+}
+
+interface ProviderConfigResponse {
+  config: ProviderConfigPayload;
 }
 
 const skillPromptPlaceholder = [
@@ -137,6 +153,17 @@ async function postJson<T>(url: string, body?: Record<string, unknown>) {
   return (await response.json()) as T;
 }
 
+async function getJson<T>(url: string) {
+  const response = await fetch(url, { cache: "no-store" });
+
+  if (!response.ok) {
+    const errorPayload = (await response.json().catch(() => null)) as ActionResult | null;
+    throw new Error(errorPayload?.message ?? "请求失败。");
+  }
+
+  return (await response.json()) as T;
+}
+
 export function StudioShell({ initialWorkspace }: StudioShellProps) {
   const [workspace, setWorkspace] = useState(initialWorkspace);
   const [query, setQuery] = useState("");
@@ -161,6 +188,16 @@ export function StudioShell({ initialWorkspace }: StudioShellProps) {
     name: "",
     purpose: "",
     prompt: "",
+  });
+  const [providerForm, setProviderForm] = useState({
+    providerName: "MiniMax",
+    modelId: "MiniMax-M2.7",
+    baseUrl: "https://api.minimaxi.com/v1",
+    apiStyle: "openai" as ProviderApiStyle,
+    apiKey: "",
+    hasApiKey: false,
+    maskedApiKey: "",
+    updatedAt: null as string | null,
   });
 
   const deferredQuery = useDeferredValue(query);
@@ -194,6 +231,26 @@ export function StudioShell({ initialWorkspace }: StudioShellProps) {
       selectedArticle.versions[0] ??
       null
     : null;
+
+  useEffect(() => {
+    void getJson<ProviderConfigResponse>("/api/provider-config")
+      .then((payload) => {
+        setProviderForm((current) => ({
+          ...current,
+          providerName: payload.config.providerName,
+          modelId: payload.config.modelId,
+          baseUrl: payload.config.baseUrl,
+          apiStyle: payload.config.apiStyle,
+          apiKey: "",
+          hasApiKey: payload.config.hasApiKey,
+          maskedApiKey: payload.config.maskedApiKey,
+          updatedAt: payload.config.updatedAt,
+        }));
+      })
+      .catch(() => {
+        // Keep the local default form if the local provider config is unavailable.
+      });
+  }, []);
 
   async function applyWorkspaceAction(
     key: string,
@@ -276,6 +333,46 @@ export function StudioShell({ initialWorkspace }: StudioShellProps) {
       }),
       "工作流字数范围已更新。",
     );
+  }
+
+  async function handleSaveProviderConfig() {
+    if (!providerForm.providerName.trim() || !providerForm.modelId.trim()) {
+      setNotice("请至少填写供应商名称和实际模型 ID。");
+      return;
+    }
+
+    if (!providerForm.baseUrl.trim()) {
+      setNotice("请填写 Base URL。");
+      return;
+    }
+
+    try {
+      setBusyKey("provider-config");
+      const payload = await postJson<ProviderConfigResponse>("/api/provider-config", {
+        providerName: providerForm.providerName,
+        modelId: providerForm.modelId,
+        baseUrl: providerForm.baseUrl,
+        apiStyle: providerForm.apiStyle,
+        apiKey: providerForm.apiKey,
+      });
+
+      setProviderForm((current) => ({
+        ...current,
+        providerName: payload.config.providerName,
+        modelId: payload.config.modelId,
+        baseUrl: payload.config.baseUrl,
+        apiStyle: payload.config.apiStyle,
+        apiKey: "",
+        hasApiKey: payload.config.hasApiKey,
+        maskedApiKey: payload.config.maskedApiKey,
+        updatedAt: payload.config.updatedAt,
+      }));
+      setNotice("供应商 API 配置已保存到本地文件，不会提交到 Git 仓库。");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "供应商配置保存失败。");
+    } finally {
+      setBusyKey(null);
+    }
   }
 
   async function handleRepairWorkspace() {
@@ -611,6 +708,123 @@ export function StudioShell({ initialWorkspace }: StudioShellProps) {
                     )?.note
                   }
                 </p>
+              </div>
+
+              <div className="space-y-3 rounded-[1.25rem] border border-[#d8e4e1] bg-[#f7faf8] p-4">
+                <div>
+                  <p className="label">模型供应商 / API 配置</p>
+                  <p className="text-sm text-[#687b87]">
+                    API Key、Base URL 和实际模型 ID 只保存在本地 `config/model-provider.local.json`，
+                    已加入 `.gitignore`。切换供应商时，直接修改这里即可。
+                  </p>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="space-y-2">
+                    <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#7a8b93]">
+                      供应商名称
+                    </span>
+                    <input
+                      className="field"
+                      value={providerForm.providerName}
+                      onChange={(event) =>
+                        setProviderForm((current) => ({
+                          ...current,
+                          providerName: event.target.value,
+                        }))
+                      }
+                    />
+                  </label>
+                  <label className="space-y-2">
+                    <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#7a8b93]">
+                      实际模型 ID
+                    </span>
+                    <input
+                      className="field"
+                      value={providerForm.modelId}
+                      onChange={(event) =>
+                        setProviderForm((current) => ({
+                          ...current,
+                          modelId: event.target.value,
+                        }))
+                      }
+                    />
+                  </label>
+                </div>
+
+                <label className="space-y-2">
+                  <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#7a8b93]">
+                    Base URL
+                  </span>
+                  <input
+                    className="field"
+                    value={providerForm.baseUrl}
+                    onChange={(event) =>
+                      setProviderForm((current) => ({
+                        ...current,
+                        baseUrl: event.target.value,
+                      }))
+                    }
+                  />
+                </label>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="space-y-2">
+                    <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#7a8b93]">
+                      API 风格
+                    </span>
+                    <select
+                      className="field"
+                      value={providerForm.apiStyle}
+                      onChange={(event) =>
+                        setProviderForm((current) => ({
+                          ...current,
+                          apiStyle: event.target.value as ProviderApiStyle,
+                        }))
+                      }
+                    >
+                      <option value="openai">OpenAI-compatible</option>
+                      <option value="anthropic">Anthropic-compatible</option>
+                    </select>
+                  </label>
+                  <label className="space-y-2">
+                    <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#7a8b93]">
+                      API Key
+                    </span>
+                    <input
+                      className="field"
+                      type="password"
+                      placeholder={
+                        providerForm.hasApiKey && providerForm.maskedApiKey
+                          ? `已保存：${providerForm.maskedApiKey}`
+                          : "输入新的 API Key"
+                      }
+                      value={providerForm.apiKey}
+                      onChange={(event) =>
+                        setProviderForm((current) => ({
+                          ...current,
+                          apiKey: event.target.value,
+                        }))
+                      }
+                    />
+                  </label>
+                </div>
+
+                <div className="rounded-2xl bg-white px-3 py-2 text-sm leading-6 text-[#546975]">
+                  <p>已保存密钥：{providerForm.hasApiKey ? "是" : "否"}</p>
+                  <p>最近更新：{formatDate(providerForm.updatedAt)}</p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    void handleSaveProviderConfig();
+                  }}
+                  disabled={busyKey === "provider-config"}
+                  className="soft-button"
+                >
+                  {busyKey === "provider-config" ? "保存中..." : "本地保存 API 配置"}
+                </button>
               </div>
 
               <div className="space-y-3 rounded-[1.25rem] border border-[#d8e4e1] bg-[#f7faf8] p-4">

@@ -37,6 +37,7 @@ yarn-error.log*
 /config/connector-profiles.local.json
 /config/analytics-providers.local.json
 /config/analytics-manual.local.json
+/config/model-provider.local.json
 /data/browser/
 /data/sessions/
 /data/publish-packs/

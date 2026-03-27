@@ -1,5 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 
+import { getLocalProviderConfigSync } from "@/lib/provider-config";
+
 type MiniMaxRole = "system" | "user" | "assistant";
 type MiniMaxStyle = "openai" | "anthropic";
 
@@ -36,7 +38,7 @@ function sanitizeMiniMaxContent(input: string) {
 }
 
 function getMiniMaxBaseUrl() {
-  return process.env.MINIMAX_BASE_URL ?? "https://api.minimaxi.com/v1";
+  return process.env.MINIMAX_BASE_URL ?? getLocalProviderConfigSync().baseUrl;
 }
 
 function getMiniMaxStyle(): MiniMaxStyle {
@@ -46,11 +48,12 @@ function getMiniMaxStyle(): MiniMaxStyle {
     return explicit;
   }
 
-  return getMiniMaxBaseUrl().includes("/anthropic") ? "anthropic" : "openai";
+  const localStyle = getLocalProviderConfigSync().apiStyle;
+  return localStyle || (getMiniMaxBaseUrl().includes("/anthropic") ? "anthropic" : "openai");
 }
 
 function getMiniMaxApiKey() {
-  const apiKey = process.env.MINIMAX_API_KEY;
+  const apiKey = process.env.MINIMAX_API_KEY ?? getLocalProviderConfigSync().apiKey;
 
   if (!apiKey) {
     throw new Error("MINIMAX_API_KEY is not configured.");
@@ -67,7 +70,11 @@ function createAnthropicClient() {
 }
 
 export function hasMiniMaxApiKey() {
-  return Boolean(process.env.MINIMAX_API_KEY);
+  return Boolean(process.env.MINIMAX_API_KEY ?? getLocalProviderConfigSync().apiKey);
+}
+
+function resolveRemoteModelId(requestedModel: string) {
+  return process.env.MINIMAX_MODEL_ID ?? getLocalProviderConfigSync().modelId ?? requestedModel;
 }
 
 async function completeWithAnthropicCompat(request: MiniMaxRequest) {
@@ -76,7 +83,7 @@ async function completeWithAnthropicCompat(request: MiniMaxRequest) {
   const userMessages = request.messages.filter((message) => message.role !== "system");
 
   const response = await client.messages.create({
-    model: request.model,
+    model: resolveRemoteModelId(request.model),
     max_tokens: 4096,
     temperature: request.temperature ?? 0.55,
     system: systemMessages.map((message) => message.content).join("\n\n"),
@@ -112,7 +119,7 @@ async function completeWithOpenAICompat(request: MiniMaxRequest) {
     },
     cache: "no-store",
     body: JSON.stringify({
-      model: request.model,
+      model: resolveRemoteModelId(request.model),
       temperature: request.temperature ?? 0.55,
       max_completion_tokens: 4096,
       messages: request.messages.map((message) => ({
