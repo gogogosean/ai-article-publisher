@@ -8,6 +8,7 @@ export async function POST(request: Request) {
       name?: string;
       purpose?: string;
       prompt?: string;
+      executionRules?: string;
     };
 
     if (!payload.name || !payload.purpose || !payload.prompt) {
@@ -18,6 +19,7 @@ export async function POST(request: Request) {
       name: payload.name,
       purpose: payload.purpose,
       prompt: payload.prompt,
+      executionRules: payload.executionRules,
     });
 
     return NextResponse.json({ workspace });

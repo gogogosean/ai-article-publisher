@@ -26,6 +26,15 @@ interface OpenAICompatResponse {
   };
 }
 
+function sanitizeMiniMaxContent(input: string) {
+  const cleaned = input
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .replace(/```(?:markdown|md|text)?/gi, "")
+    .trim();
+
+  return cleaned || input.trim();
+}
+
 function getMiniMaxBaseUrl() {
   return process.env.MINIMAX_BASE_URL ?? "https://api.minimaxi.com/v1";
 }
@@ -88,7 +97,7 @@ async function completeWithAnthropicCompat(request: MiniMaxRequest) {
   }
 
   return {
-    content: text,
+    content: sanitizeMiniMaxContent(text),
     usage: response.usage,
     style: "anthropic" as const,
   };
@@ -127,7 +136,7 @@ async function completeWithOpenAICompat(request: MiniMaxRequest) {
   }
 
   return {
-    content: text,
+    content: sanitizeMiniMaxContent(text),
     style: "openai" as const,
   };
 }

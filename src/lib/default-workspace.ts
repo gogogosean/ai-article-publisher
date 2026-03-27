@@ -1,4 +1,4 @@
-import { ModelProfile, WorkspaceState } from "@/lib/types";
+import { ModelProfile, SkillProfile, WorkspaceState } from "@/lib/types";
 
 export const minimaxModelProfile: ModelProfile = {
   id: "minimax-m2.7",
@@ -12,6 +12,75 @@ export const minimaxModelProfile: ModelProfile = {
   strengths: ["长文生成", "复杂推理", "审阅改写"],
   note: "可直接驱动热点写作、审阅、去 AI 痕迹和定稿。",
 };
+
+export const presetSkills: SkillProfile[] = [
+  {
+    id: "skill-news-scout",
+    name: "热点雷达",
+    purpose: "聚合可信来源，筛出真正值得写的议题，并给出可执行的切入角度和风险提示。",
+    stageFocus: ["热点搜集", "选题整理", "初稿"],
+    prompt:
+      "先判断新闻是否值得写，再决定怎么写。不要把公关稿、融资喜报和无明确信源的爆料包装成热点。",
+    playbook: [
+      "优先保留近 72 小时内、能追溯到明确来源的事件；同题材重复内容合并，只保留信息密度最高的一条。",
+      "每个候选题至少判断四件事：新意、影响面、争议点、渠道适配度；四项里少于两项成立的题目直接降级。",
+      "输出角度时必须从“对行业、岗位、产品、成本或合规有什么具体影响”切入，不写空泛趋势判断。",
+      "遇到未经证实的数据、截图、传闻、匿名消息，只能作为背景噪音，不能当主论据。",
+      "如果题目天然带风控风险，必须提前指出争议点、敏感表述和需要人工复核的段落类型。",
+    ],
+    deliverables: [
+      "给出可信度判断、推荐角度、目标读者和不建议采用的写法。",
+      "优先产出适合中文科技内容的观点型选题，而不是资讯搬运稿。",
+    ],
+    enabled: true,
+    provenance: "preset",
+    updatedAt: "2026-03-26T14:20:00.000Z",
+  },
+  {
+    id: "skill-humanizer",
+    name: "人味清洗",
+    purpose: "降低 AI 痕迹，保留信息密度和判断力，让文章更像资深编辑真实写作。",
+    stageFocus: ["审阅", "去AI痕迹", "定稿"],
+    prompt:
+      "把套话、口号句、万能转折和机械排比都清掉，换成有主体、有动作、有结果的具体表达。",
+    playbook: [
+      "删除“值得注意的是、某种程度上、归根结底、从某种意义上说”这类空转连接词，避免一段里连续出现多个逻辑垫词。",
+      "把抽象句改成具体句：明确是谁、在什么场景下、做了什么、带来什么后果，不写空心判断。",
+      "打散标准三段式和整齐排比，保留必要起伏，允许句长变化，但不要故作口语化。",
+      "结论必须克制，不要制造“行业彻底改变”“所有人都要重做一遍”这类过度放大的结尾。",
+      "保留一个清晰主判断，同时补一个现实限制或反面条件，让文本更像真实编辑而不是宣传文案。",
+    ],
+    deliverables: [
+      "输出必须仍然可直接发布，不能改成审稿意见或大纲。",
+      "在不牺牲信息量的前提下，把 AI 腔、宣传腔和模板感压到最低。",
+    ],
+    enabled: true,
+    provenance: "preset",
+    updatedAt: "2026-03-26T14:20:00.000Z",
+  },
+  {
+    id: "skill-platform-adapter",
+    name: "渠道适配器",
+    purpose: "按平台语境重写标题、开头、摘要和标签，生成真正能手动发布的渠道包。",
+    stageFocus: ["定稿", "发布"],
+    prompt:
+      "不要把同一段文案原样分发到所有平台。不同渠道要保留同一观点，但写成不同入口、不同节奏、不同标题。",
+    playbook: [
+      "小红书优先生活化切口和高识别结论，段落更短，标题不要学营销号，不写夸张承诺。",
+      "知乎优先问题意识和论证链，开头先亮观点，再补场景、例外条件和反方视角。",
+      "公众号优先完整叙事和信息密度，标题稳一点，摘要要让读者知道文章解决什么问题。",
+      "每个渠道都要给出标题、开头三句、摘要、标签和封面文案，避免只做截字和格式搬运。",
+      "凡是涉及敏感表达、行业断言过猛、事实来源不够硬的内容，一律标为需要人工复核。",
+    ],
+    deliverables: [
+      "输出单渠道可直接粘贴使用的发布包，并附带人工复核提示。",
+      "优先保留账号安全，不生成诱导互动、夸张承诺或高风险导流话术。",
+    ],
+    enabled: true,
+    provenance: "preset",
+    updatedAt: "2026-03-26T14:20:00.000Z",
+  },
+];
 
 export const defaultWorkspace: WorkspaceState = {
   overview: {
@@ -60,44 +129,11 @@ export const defaultWorkspace: WorkspaceState = {
       note: "适合热点扫描和多源候选整理。",
     },
   ],
-  skills: [
-    {
-      id: "skill-news-scout",
-      name: "热点雷达",
-      purpose: "聚合可信来源，输出热度、切入角度、风险点和适配渠道。",
-      stageFocus: ["热点搜集", "选题整理"],
-      prompt:
-        "只保留可信来源，输出热度、角度、风险和适配渠道，过滤营销软文与未经证实的爆料。",
-      enabled: true,
-      provenance: "preset",
-      updatedAt: "2026-03-26T09:00:00.000Z",
-    },
-    {
-      id: "skill-humanizer",
-      name: "人味清洗",
-      purpose: "降低 AI 痕迹，减少套话、口号感和空泛排比。",
-      stageFocus: ["审阅", "去AI痕迹", "定稿"],
-      prompt:
-        "删掉空泛连接词，压缩口号式表达，改成更具体、更像编辑真实判断的句子。",
-      enabled: true,
-      provenance: "preset",
-      updatedAt: "2026-03-26T09:00:00.000Z",
-    },
-    {
-      id: "skill-platform-adapter",
-      name: "渠道适配器",
-      purpose: "按小红书、知乎、公众号三套风格生成标题、摘要和发布包。",
-      stageFocus: ["定稿", "发布"],
-      prompt:
-        "根据渠道差异输出标题、开头三句、标签和封面文案，并标注是否需要人工过审。",
-      enabled: true,
-      provenance: "preset",
-      updatedAt: "2026-03-26T09:00:00.000Z",
-    },
-  ],
+  skills: presetSkills,
   hotTopics: [
     {
       id: "topic-agent-commerce",
+      domainId: "tech",
       title: "AI 智能体开始接管客服和轻运营，品牌该如何调整岗位边界？",
       source: "可信行业 RSS + 创投媒体聚类",
       heat: 92,
@@ -107,6 +143,7 @@ export const defaultWorkspace: WorkspaceState = {
     },
     {
       id: "topic-ai-browser",
+      domainId: "tech",
       title: "AI 浏览器大战升级，入口争夺开始从搜索框转向工作流",
       source: "产品发布汇总 + 海外科技媒体",
       heat: 88,
@@ -116,6 +153,7 @@ export const defaultWorkspace: WorkspaceState = {
     },
     {
       id: "topic-foundation-model-roi",
+      domainId: "tech",
       title: "企业开始重新计算大模型 ROI，速度、成本和可控性被摆到同一张表里",
       source: "企业访谈 + 云厂商案例",
       heat: 84,
@@ -126,9 +164,14 @@ export const defaultWorkspace: WorkspaceState = {
   ],
   workflow: {
     selectedModelId: "minimax-m2.7",
+    selectedDomainId: "tech",
     selectedTopicId: "topic-agent-commerce",
     selectedArticleId: "article-agent-commerce",
     lastRunAt: "2026-03-26T08:30:00.000Z",
+    wordCount: {
+      min: 1200,
+      max: 1800,
+    },
     complianceNote:
       "社媒登录和发布默认走“最大化自动化 + 人工确认闸门”，保留验证码、2FA、异常登录和限流处理，不绕过平台风控。",
     stages: [
@@ -215,6 +258,7 @@ export const defaultWorkspace: WorkspaceState = {
         favorites: 811,
         comments: 97,
       },
+      publishPack: null,
       versions: [
         {
           id: "ver-agent-3",
@@ -271,6 +315,7 @@ export const defaultWorkspace: WorkspaceState = {
         favorites: 224,
         comments: 31,
       },
+      publishPack: null,
       versions: [
         {
           id: "ver-browser-1",
@@ -303,6 +348,7 @@ export const defaultWorkspace: WorkspaceState = {
         favorites: 155,
         comments: 18,
       },
+      publishPack: null,
       versions: [
         {
           id: "ver-roi-2",
@@ -343,6 +389,9 @@ export const defaultWorkspace: WorkspaceState = {
       lastCheckAt: null,
       riskLevel: "high",
       publishCapabilities: ["登录预填", "会话保存", "人工确认发布"],
+      publishUrl: "https://creator.xiaohongshu.com/publish/publish",
+      minPublishIntervalMinutes: 180,
+      recommendedDailyLimit: 3,
       safety: [
         "不绕过验证码、短信验证或设备确认。",
         "默认人工完成最终发布，避免高风险自动点击。",
@@ -360,6 +409,9 @@ export const defaultWorkspace: WorkspaceState = {
       lastCheckAt: "2026-03-26T08:10:00.000Z",
       riskLevel: "medium",
       publishCapabilities: ["会话复用", "登录辅助", "发布前检查"],
+      publishUrl: "https://zhuanlan.zhihu.com/write",
+      minPublishIntervalMinutes: 90,
+      recommendedDailyLimit: 4,
       safety: [
         "优先检测并复用本地会话。",
         "没有可用会话时，再启动登录助手。",
@@ -377,6 +429,9 @@ export const defaultWorkspace: WorkspaceState = {
       lastCheckAt: "2026-03-26T08:05:00.000Z",
       riskLevel: "medium",
       publishCapabilities: ["凭据预填", "会话保存", "发布前检查"],
+      publishUrl: "https://mp.weixin.qq.com/",
+      minPublishIntervalMinutes: 120,
+      recommendedDailyLimit: 4,
       safety: [
         "只在可信白名单设备上使用密码预填。",
         "不在仓库中保存明文密码。",

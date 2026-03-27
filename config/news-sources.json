@@ -4,25 +4,155 @@
       "id": "verge-ai",
       "title": "The Verge AI",
       "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-      "weight": 1
+      "weight": 1,
+      "domains": ["tech"]
     },
     {
       "id": "wired-ai",
       "title": "WIRED AI",
       "url": "https://www.wired.com/feed/tag/ai/latest/rss",
-      "weight": 1
+      "weight": 1,
+      "domains": ["tech"]
     },
     {
       "id": "mit-ai",
       "title": "MIT Technology Review AI",
       "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
-      "weight": 2
+      "weight": 2,
+      "domains": ["tech"]
     },
     {
       "id": "36kr-ai",
       "title": "36Kr",
       "url": "https://36kr.com/feed",
-      "weight": 2
+      "weight": 2,
+      "domains": ["tech"]
+    },
+    {
+      "id": "qbitai",
+      "title": "量子位",
+      "url": "https://www.qbitai.com/feed",
+      "weight": 3,
+      "domains": ["tech"]
+    },
+    {
+      "id": "jiqizhixin",
+      "title": "机器之心",
+      "url": "https://www.jiqizhixin.com/",
+      "weight": 3,
+      "domains": ["tech"]
+    },
+    {
+      "id": "geekpark",
+      "title": "极客公园",
+      "url": "https://www.geekpark.net/rss",
+      "weight": 2,
+      "domains": ["tech"]
+    },
+    {
+      "id": "tmtpost",
+      "title": "钛媒体",
+      "url": "https://www.tmtpost.com/rss.xml",
+      "weight": 2,
+      "domains": ["tech", "society"]
+    },
+    {
+      "id": "huxiu",
+      "title": "虎嗅",
+      "url": "https://rss.huxiu.com/",
+      "weight": 2,
+      "domains": ["tech", "society"]
+    },
+    {
+      "id": "leiphone",
+      "title": "雷锋网",
+      "url": "https://www.leiphone.com/feed",
+      "weight": 2,
+      "domains": ["tech"]
+    },
+    {
+      "id": "zhidx",
+      "title": "新智元",
+      "url": "https://www.zhidx.com/rss",
+      "weight": 3,
+      "domains": ["tech"]
+    },
+    {
+      "id": "thepaper",
+      "title": "澎湃新闻",
+      "url": "https://m.thepaper.cn/rss_news",
+      "weight": 2,
+      "domains": ["current-affairs", "society", "education", "family"]
+    },
+    {
+      "id": "infzm",
+      "title": "南方周末",
+      "url": "https://www.infzm.com/",
+      "weight": 2,
+      "domains": ["current-affairs", "society", "education", "family"]
+    },
+    {
+      "id": "chinanews",
+      "title": "中国新闻网",
+      "url": "https://www.chinanews.com.cn/",
+      "weight": 2,
+      "domains": ["current-affairs", "society", "education", "family", "parenting"]
+    },
+    {
+      "id": "people",
+      "title": "人民网",
+      "url": "http://www.people.com.cn/",
+      "weight": 2,
+      "domains": ["current-affairs", "society", "education"]
+    },
+    {
+      "id": "moe",
+      "title": "教育部",
+      "url": "http://www.moe.gov.cn/jyb_xwfb/s5147/",
+      "weight": 3,
+      "domains": ["education"]
+    },
+    {
+      "id": "jyb",
+      "title": "中国教育新闻网",
+      "url": "http://www.jyb.cn/",
+      "weight": 3,
+      "domains": ["education", "parenting"]
+    },
+    {
+      "id": "jiemodui",
+      "title": "芥末堆",
+      "url": "https://www.jiemodui.com/",
+      "weight": 3,
+      "domains": ["education"]
+    },
+    {
+      "id": "sina-baby",
+      "title": "新浪育儿",
+      "url": "https://baby.sina.com.cn/",
+      "weight": 2,
+      "domains": ["parenting", "family", "education"]
+    },
+    {
+      "id": "ci123",
+      "title": "育儿网",
+      "url": "https://www.ci123.com/",
+      "weight": 2,
+      "domains": ["parenting", "family"]
+    },
+    {
+      "id": "babytree",
+      "title": "宝宝树",
+      "url": "https://www.babytree.com/",
+      "weight": 2,
+      "domains": ["parenting", "family"]
+    },
+    {
+      "id": "womenofchina",
+      "title": "中国妇女网",
+      "url": "https://www.cnwomen.com.cn/",
+      "weight": 2,
+      "domains": ["emotion", "family", "parenting", "society"]
     }
   ]
 }

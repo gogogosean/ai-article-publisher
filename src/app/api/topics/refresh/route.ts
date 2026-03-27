@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
 
 import { refreshHotTopics } from "@/lib/store";
+import { TopicDomainId } from "@/lib/types";
 
-export async function POST() {
+export async function POST(request: Request) {
   try {
-    const workspace = await refreshHotTopics();
+    const payload = (await request.json().catch(() => ({}))) as {
+      domainId?: TopicDomainId;
+    };
+    const workspace = await refreshHotTopics(payload.domainId);
     return NextResponse.json({ workspace });
   } catch (error) {
     return NextResponse.json(

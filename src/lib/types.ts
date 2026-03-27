@@ -6,9 +6,19 @@ export type ArticleStatus =
   | "reviewing"
   | "ready"
   | "scheduled"
+  | "partial-published"
   | "published";
 
 export type StageStatus = "pending" | "running" | "completed" | "manual";
+
+export type TopicDomainId =
+  | "tech"
+  | "current-affairs"
+  | "society"
+  | "emotion"
+  | "family"
+  | "education"
+  | "parenting";
 
 export interface ModelProfile {
   id: string;
@@ -29,19 +39,28 @@ export interface SkillProfile {
   purpose: string;
   stageFocus: string[];
   prompt: string;
+  playbook: string[];
+  deliverables: string[];
   enabled: boolean;
   provenance: "preset" | "custom";
   updatedAt: string;
+}
+
+export interface WorkflowWordCountRange {
+  min: number;
+  max: number;
 }
 
 export interface TopicSignal {
   id: string;
   title: string;
   source: string;
+  domainId: TopicDomainId;
   heat: number;
   angle: string;
   keywords: string[];
   summary: string;
+  newsSummary?: string;
 }
 
 export interface WorkflowStage {
@@ -56,9 +75,11 @@ export interface WorkflowStage {
 
 export interface WorkflowState {
   selectedModelId: string;
+  selectedDomainId: TopicDomainId;
   selectedTopicId: string;
   selectedArticleId: string;
   lastRunAt: string | null;
+  wordCount: WorkflowWordCountRange;
   stages: WorkflowStage[];
   complianceNote: string;
 }
@@ -69,6 +90,12 @@ export interface ArticleMetric {
   shares: number;
   favorites: number;
   comments: number;
+}
+
+export interface ChannelAnalyticsMetric extends ArticleMetric {
+  source: "official-api" | "manual-import";
+  syncedAt: string;
+  note?: string;
 }
 
 export interface ArticleVersion {
@@ -83,6 +110,33 @@ export interface ArticleVersion {
   content: string;
 }
 
+export interface PublishChannelPack {
+  connectorId: string;
+  channelName: string;
+  backendUrl: string;
+  headline: string;
+  summary: string;
+  opening: string;
+  coverLine: string;
+  tags: string[];
+  reviewNote: string;
+  pasteContent: string;
+  checklist: string[];
+  exportPath: string;
+  publicationStatus: "pending" | "published";
+  publishedAt: string | null;
+  publishedUrl?: string | null;
+  analytics?: ChannelAnalyticsMetric | null;
+  updatedAt: string;
+}
+
+export interface PublishPack {
+  createdAt: string;
+  mode: "manual-confirm";
+  note: string;
+  channels: PublishChannelPack[];
+}
+
 export interface ArticleRecord {
   id: string;
   title: string;
@@ -95,6 +149,7 @@ export interface ArticleRecord {
   currentVersionId: string;
   metrics: ArticleMetric;
   versions: ArticleVersion[];
+  publishPack: PublishPack | null;
 }
 
 export interface ConnectorProfile {
@@ -109,6 +164,9 @@ export interface ConnectorProfile {
   riskLevel: "low" | "medium" | "high";
   publishCapabilities: string[];
   safety: string[];
+  publishUrl: string;
+  minPublishIntervalMinutes: number;
+  recommendedDailyLimit: number;
 }
 
 export interface LogEntry {

@@ -1,0 +1,7 @@
+{
+  "wechat": {
+    "enabled": true,
+    "appId": "wx_your_official_account_appid",
+    "appSecretEnv": "WECHAT_OFFICIAL_APP_SECRET"
+  }
+}

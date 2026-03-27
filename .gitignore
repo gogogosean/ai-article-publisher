@@ -35,8 +35,12 @@ yarn-error.log*
 .env*
 !.env.example
 /config/connector-profiles.local.json
+/config/analytics-providers.local.json
+/config/analytics-manual.local.json
 /data/browser/
 /data/sessions/
+/data/publish-packs/
+/data/backups/
 
 # vercel
 .vercel
@@ -44,3 +48,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.next-dev.log
+.next-dev.err.log
+/data/workspace.json.tmp-*

@@ -1,0 +1,26 @@
+{
+  "channels": [
+    {
+      "articleId": "article-agent-commerce",
+      "connectorId": "xiaohongshu",
+      "reads": 1280,
+      "likes": 96,
+      "shares": 22,
+      "favorites": 71,
+      "comments": 14,
+      "syncedAt": "2026-03-27T10:00:00+08:00",
+      "note": "从小红书创作服务平台手工抄录"
+    },
+    {
+      "articleId": "article-agent-commerce",
+      "connectorId": "zhihu",
+      "reads": 860,
+      "likes": 53,
+      "shares": 11,
+      "favorites": 37,
+      "comments": 8,
+      "syncedAt": "2026-03-27T10:00:00+08:00",
+      "note": "从知乎创作中心手工抄录"
+    }
+  ]
+}
