@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import {
   getPublicProviderConfigSync,
   saveLocalProviderConfig,
-  type ProviderApiStyle,
+  type ProviderConfigInput,
 } from "@/lib/provider-config";
 
 export async function GET() {
@@ -12,15 +12,9 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const payload = (await request.json()) as {
-      providerName?: string;
-      modelId?: string;
-      baseUrl?: string;
-      apiStyle?: ProviderApiStyle;
-      apiKey?: string;
-    };
-
+    const payload = (await request.json()) as ProviderConfigInput;
     const config = await saveLocalProviderConfig(payload);
+
     return NextResponse.json({ config });
   } catch (error) {
     return NextResponse.json(

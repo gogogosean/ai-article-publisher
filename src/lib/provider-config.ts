@@ -22,7 +22,7 @@ export interface PublicProviderConfig {
   updatedAt: string | null;
 }
 
-interface SaveProviderConfigInput {
+export interface ProviderConfigInput {
   providerName?: string;
   modelId?: string;
   baseUrl?: string;
@@ -106,10 +106,32 @@ export function getPublicProviderConfigSync() {
   return toPublicConfig(readLocalProviderConfigSync());
 }
 
-export async function saveLocalProviderConfig(input: SaveProviderConfigInput) {
-  const nextConfig = normalizeProviderConfig({
-    ...readLocalProviderConfigSync(),
+export function resolveProviderConfig(
+  input?: ProviderConfigInput,
+  options?: {
+    preserveStoredApiKey?: boolean;
+    updatedAt?: string | null;
+  },
+): LocalProviderConfig {
+  const storedConfig = readLocalProviderConfigSync();
+  const nextApiKey =
+    input?.apiKey && input.apiKey.trim()
+      ? input.apiKey.trim()
+      : options?.preserveStoredApiKey
+        ? storedConfig.apiKey
+        : "";
+
+  return normalizeProviderConfig({
+    ...storedConfig,
     ...input,
+    apiKey: nextApiKey,
+    updatedAt: options?.updatedAt ?? storedConfig.updatedAt,
+  });
+}
+
+export async function saveLocalProviderConfig(input: ProviderConfigInput) {
+  const nextConfig = resolveProviderConfig(input, {
+    preserveStoredApiKey: true,
     updatedAt: new Date().toISOString(),
   });
 

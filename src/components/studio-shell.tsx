@@ -38,6 +38,10 @@ interface ProviderConfigResponse {
   config: ProviderConfigPayload;
 }
 
+interface ProviderValidationResponse extends ActionResult {
+  ok: boolean;
+}
+
 const skillPromptPlaceholder = [
   "示例：",
   "你是中文科技内容编辑。",
@@ -370,6 +374,43 @@ export function StudioShell({ initialWorkspace }: StudioShellProps) {
       setNotice("供应商 API 配置已保存到本地文件，不会提交到 Git 仓库。");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "供应商配置保存失败。");
+    } finally {
+      setBusyKey(null);
+    }
+  }
+
+  async function handleValidateProviderConfig() {
+    if (!providerForm.providerName.trim() || !providerForm.modelId.trim()) {
+      setNotice("请先填写模型供应商名称和实际模型 ID，再执行验证。");
+      return;
+    }
+
+    if (!providerForm.baseUrl.trim()) {
+      setNotice("请先填写 Base URL，再执行验证。");
+      return;
+    }
+
+    if (!providerForm.apiKey.trim() && !providerForm.hasApiKey) {
+      setNotice("请先输入 API Key，或先本地保存一份 API 配置。");
+      return;
+    }
+
+    try {
+      setBusyKey("provider-validate");
+      const payload = await postJson<ProviderValidationResponse>(
+        "/api/provider-config/validate",
+        {
+          providerName: providerForm.providerName,
+          modelId: providerForm.modelId,
+          baseUrl: providerForm.baseUrl,
+          apiStyle: providerForm.apiStyle,
+          apiKey: providerForm.apiKey,
+        },
+      );
+
+      setNotice(payload.message);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "供应商配置验证失败。");
     } finally {
       setBusyKey(null);
     }
@@ -809,6 +850,17 @@ export function StudioShell({ initialWorkspace }: StudioShellProps) {
                     />
                   </label>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    void handleValidateProviderConfig();
+                  }}
+                  disabled={busyKey === "provider-validate"}
+                  className="soft-button"
+                >
+                  {busyKey === "provider-validate" ? "验证中..." : "验证配置"}
+                </button>
 
                 <div className="rounded-2xl bg-white px-3 py-2 text-sm leading-6 text-[#546975]">
                   <p>已保存密钥：{providerForm.hasApiKey ? "是" : "否"}</p>
